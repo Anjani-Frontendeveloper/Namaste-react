@@ -1,10 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {LOGO_URL} from "../utilis/constants";
 import react, { useState } from "react";
 
 const HeaderComponent = () => {
     const [reactBtn, setreactBtn] = useState("Login");
     const [onoffBtn, setonoffBtn] = useState("On");
+
+    //when there is no dependency array => useEffect() will be called on every render;
+    //when there is a dependency array [] = empty => useeffect() will be called initial render called at once;
+    //when there is a value inside dependency array [reactBtn] => useeffect() will be called when the value updated;
+     useEffect( ()=> {
+        console.log("Use Effect Called");
+    }, [reactBtn]);
 
     return <div className="header">
         <div className="logo-container">
